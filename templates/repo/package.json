@@ -1,0 +1,28 @@
+{
+  "name": "startupkit-template",
+  "description": "Blank SaaS starter - Next.js 16, better-auth, D1, Stripe, shadcn, Cloudflare Workers via OpenNext.",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter @startupkit/web dev",
+    "build": "bun run --filter @startupkit/web build",
+    "start": "bun run --filter @startupkit/web start",
+    "lint": "bun run --filter @startupkit/web lint",
+    "typecheck": "bun run --filter @startupkit/web typecheck",
+    "test": "bun run --filter @startupkit/web test",
+    "test:e2e": "bun run --filter @startupkit/web test:e2e",
+    "migrate": "bun run --filter @startupkit/web migrate",
+    "migrate:remote": "bun run --filter @startupkit/web migrate:remote",
+    "preview": "bun run --filter @startupkit/web preview",
+    "deploy": "bun run --filter @startupkit/web deploy",
+    "brandkit:assets": "bun scripts/brandkit-assets.mjs",
+    "cf-typegen": "bun run --filter @startupkit/web cf-typegen"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.0"
+  },
+  "author": "01",
+  "license": "UNLICENSED"
+}
