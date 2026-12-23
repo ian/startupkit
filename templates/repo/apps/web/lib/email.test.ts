@@ -100,9 +100,15 @@ describe("sendEmail provider routing", () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);
 
-    await sendEmail(email, undefined, {});
+    try {
+      await sendEmail({ ...email, subject: "Your sign-in code: 123456" }, undefined, {
+        EMAIL_PROVIDER: "resend",
+      });
 
-    expect(fetchSpy).not.toHaveBeenCalled();
-    expect(log).toHaveBeenCalledWith("[email] founder@example.com -> Hi");
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(log.mock.calls).toEqual([["[email] Message not sent: resend is not configured"]]);
+    } finally {
+      log.mockRestore();
+    }
   });
 });

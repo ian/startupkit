@@ -177,6 +177,6 @@ export async function sendEmail(
         : await sendViaCloudflare(message, binding);
 
   if (result === "unconfigured") {
-    console.log(`[email] ${message.to} -> ${message.subject}`);
+    console.log(`[email] Message not sent: ${provider} is not configured`);
   }
 }
