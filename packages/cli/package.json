@@ -1,0 +1,65 @@
+{
+	"name": "startupkit",
+	"version": "0.11.1",
+	"author": "Ian Hunter <ian@01.studio>",
+	"license": "ISC",
+	"description": "StartupKit CLI for scaffolding SaaS apps, installing agent guides, and searching X locally",
+	"homepage": "https://github.com/ian/startupkit",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ian/startupkit"
+	},
+	"keywords": [
+		"startup",
+		"ai",
+		"saas",
+		"scaffold"
+	],
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"main": "dist/cli.js",
+	"bin": {
+		"startupkit": "./dist/cli.js"
+	},
+	"exports": {
+		".": {
+			"default": "./dist/cli.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"clean": "rm -rf dist",
+		"build": "rollup -c",
+		"build:watch": "rollup -c -w",
+		"cli": "node dist/cli.js",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"typecheck": "tsc --noEmit",
+		"format": "biome format",
+		"format:fix": "biome format --write",
+		"lint": "biome check",
+		"lint:fix": "biome check --write"
+	},
+	"dependencies": {
+		"chalk": "^6.0.0",
+		"commander": "15.0.0",
+		"degit": "^3.10.0",
+		"inquirer": "14.2.2",
+		"zod": "^4.6.5"
+	},
+	"devDependencies": {
+		"@rollup/plugin-commonjs": "^29.0.3",
+		"@rollup/plugin-json": "6.1.0",
+		"@rollup/plugin-node-resolve": "16.0.3",
+		"@types/node": "26.6.2",
+		"@vitest/coverage-v8": "^5.0.0",
+		"rollup": "^4.63.5",
+		"rollup-plugin-command": "^1.1.3",
+		"rollup-plugin-esbuild": "^6.1.1",
+		"vite": "^8.3.1",
+		"vitest": "^5.0.1"
+	}
+}

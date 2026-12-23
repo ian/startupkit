@@ -1,0 +1,89 @@
+name: e2e
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Browser e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Deterministic local-only auth secret for the miniflare/D1 stack the
+      # runner boots (see scripts/e2e-start.mjs). Never used in production.
+      BETTER_AUTH_SECRET: e2e-secret-not-for-production-0123456789ab
+      E2E_READY_TIMEOUT_MS: "300000"
+      E2E_TELEMETRY_DISABLED: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # tester.army e2e needs Node 24.8+ (or 22.22.3+).
+          node-version: 24.22.1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      - name: Cache Bun packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+      # bun install re-extracts the whole tree even from a warm bun cache
+      # (~3.5 min on CI). Cache the installed tree and skip install on a hit.
+      - name: Cache node_modules
+        id: node-modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            apps/*/node_modules
+            packages/*/node_modules
+            services/*/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('bun.lock') }}
+      # Webpack's dev compile cache: lets the route warm-up reuse unchanged
+      # modules instead of recompiling the whole app on a cold runner.
+      - name: Cache Next compile
+        uses: actions/cache@v4
+        with:
+          path: apps/web/.next/cache
+          key: ${{ runner.os }}-next-${{ hashFiles('bun.lock', 'apps/web/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-next-
+      - name: Install dependencies
+        if: steps.node-modules.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: bunx @e2e-dev/web install chromium --with-deps
+      - name: Run e2e
+        run: bun run --filter @startupkit/web test:e2e -- --reporter list,junit
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            apps/web/.e2e/report.json
+            apps/web/.e2e/junit.xml
+            apps/web/.e2e/summary.md
+          if-no-files-found: warn
+      - name: Upload artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-artifacts
+          path: apps/web/.e2e/artifacts
+          if-no-files-found: warn
+          retention-days: 7

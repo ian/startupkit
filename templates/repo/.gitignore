@@ -1,0 +1,51 @@
+# dependencies
+node_modules
+# this repo uses bun (bun.lock); ignore stray npm/pnpm lockfiles
+package-lock.json
+pnpm-lock.yaml
+
+# next.js
+.next/
+out/
+
+# production
+build
+apps/web/.open-next/
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# env
+.env
+.env*.local
+!.env.example
+
+# react-email dev scaffold
+.react-email/
+
+# git worktrees (see AGENTS.md)
+.worktrees/
+
+# e2e (tester.army) — see apps/web/e2e.config.ts
+apps/web/.e2e/artifacts/
+apps/web/.e2e/cache/
+apps/web/.e2e/sessions/
+apps/web/.e2e/report.json
+apps/web/.e2e/ai-trace.json
+apps/web/.e2e/junit.xml
+apps/web/.e2e/summary.md
+apps/web/.e2e/failures/
+apps/web/.e2e/logs/
+apps/web/.e2e/videos/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+next-env.d.ts
+*.tsbuildinfo

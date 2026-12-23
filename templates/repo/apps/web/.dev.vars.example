@@ -1,0 +1,10 @@
+# Copy to .dev.vars — bindings/secrets for wrangler dev (migrations, email).
+# BETTER_AUTH_SECRET must match the value in apps/web/.env.local.
+BETTER_AUTH_SECRET=
+
+# Email delivery — Cloudflare Email Service is the default (native binding, or
+# CLOUDFLARE_ACCOUNT_ID + EMAIL_API_TOKEN via REST). To swap providers, set:
+#   EMAIL_PROVIDER=resend    + RESEND_API_KEY=
+#   EMAIL_PROVIDER=postmark  + POSTMARK_SERVER_TOKEN=
+#                              (optional: POSTMARK_MESSAGE_STREAM=outbound)
+# If EMAIL_PROVIDER is unset, a configured key is auto-detected.

@@ -1,0 +1,20 @@
+// Local dev only: bindings exposed to `next dev` via initOpenNextCloudflareForDev
+// (see next.config.ts). Mirrors the binding-bearing parts of wrangler.jsonc.
+// Do not set BETTER_AUTH_URL here — OpenNext overwrites process.env with
+// wrangler vars before .env.local is applied, which would break session
+// cookies on http://localhost.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "startupkit-next-dev",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "startupkit-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [{ "name": "EMAIL" }]
+}

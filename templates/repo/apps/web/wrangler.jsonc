@@ -1,0 +1,29 @@
+// Production: ONE worker serves the Next.js app via OpenNext on Cloudflare.
+// Built via `opennextjs-cloudflare build`, which generates .open-next/worker.js
+// that worker.ts wraps.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "startupkit-web",
+  "main": "worker.ts",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1.0
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "startupkit-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  // Custom domain once you're ready:
+  // "routes": [{ "pattern": "yourdomain.com", "custom_domain": true }]
+}

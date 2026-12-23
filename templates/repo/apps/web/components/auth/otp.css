@@ -1,0 +1,45 @@
+/* OTP input cells used by components/auth/otp-input.tsx. */
+.otp-cells {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  cursor: text;
+}
+
+.otp-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--foreground);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.otp-cell.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 15%, transparent);
+}
+
+.otp-cells-error .otp-cell {
+  border-color: var(--destructive);
+}
+
+.otp-cells-error .otp-cell.active {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 15%, transparent);
+}
+
+.otp-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: text;
+}

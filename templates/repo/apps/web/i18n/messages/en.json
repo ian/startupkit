@@ -1,0 +1,57 @@
+{
+  "home": {
+    "title": "A SaaS starter",
+    "titleAccent": "for your next idea.",
+    "subtitle": "Start with a working Next.js app, authentication, billing, and email. Make it yours and deploy to Cloudflare.",
+    "cta": "Start free",
+    "eyebrow": "Free to start. No card required.",
+    "secondaryCta": "View on GitHub",
+    "signIn": "Sign in",
+    "dashboard": "Dashboard",
+    "featuresTitle": "Everything a SaaS needs before the first feature",
+    "featuresSubtitle": "Sign-in, subscriptions, email, and deployment work together on day one so you can focus on your product.",
+    "features": {
+      "auth": {
+        "title": "Passwordless auth",
+        "body": "Email one-time codes with optional Google sign-in. Sessions live on Cloudflare D1 via better-auth."
+      },
+      "billing": {
+        "title": "Stripe billing",
+        "body": "Checkout, customer portal, and webhook sync for one Pro plan — monthly or yearly — out of the box."
+      },
+      "email": {
+        "title": "Transactional email",
+        "body": "React Email templates sent through Cloudflare's email binding, with a live preview server in dev."
+      },
+      "edge": {
+        "title": "Edge by default",
+        "body": "One Cloudflare Worker via OpenNext. Versioned deploys, instant rollback, and a SQLite database at the edge."
+      },
+      "ui": {
+        "title": "shadcn-style UI",
+        "body": "Tailwind 4 with theme tokens, light and dark, Tabler icons, and accessible primitives from Radix."
+      },
+      "dx": {
+        "title": "Typed end to end",
+        "body": "TypeScript throughout, vitest, ESLint, next-intl, and a CI workflow that runs on the first push."
+      }
+    },
+    "stackTitle": "Built with",
+    "footerRights": "All rights reserved."
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInSubtitle": "We'll email you a 6-digit code.",
+    "emailLabel": "Email",
+    "sendCode": "Send code",
+    "codeTitle": "Check your inbox",
+    "codeSubtitle": "Enter the 6-digit code we sent to {email}.",
+    "verify": "Verify",
+    "invalidCode": "That code didn't work. Try again."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}",
+    "signedInAs": "Signed in as {email}"
+  }
+}
