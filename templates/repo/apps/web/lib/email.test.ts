@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveEmailProvider, sendEmail } from "./email";
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
@@ -95,7 +96,11 @@ describe("sendEmail provider routing", () => {
     expect(body.ReplyTo).toBe("jane@example.com");
   });
 
-  it("logs instead of sending when no provider is configured", async () => {
+  it.each([
+    ["development", "[email] founder@example.com -> Your sign-in code: 123456"],
+    ["production", "[email] Message not sent: resend is not configured"],
+  ])("logs instead of sending when no provider is configured in %s", async (nodeEnv, expected) => {
+    vi.stubEnv("NODE_ENV", nodeEnv);
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);
@@ -106,7 +111,7 @@ describe("sendEmail provider routing", () => {
       });
 
       expect(fetchSpy).not.toHaveBeenCalled();
-      expect(log.mock.calls).toEqual([["[email] Message not sent: resend is not configured"]]);
+      expect(log.mock.calls).toEqual([[expected]]);
     } finally {
       log.mockRestore();
     }
