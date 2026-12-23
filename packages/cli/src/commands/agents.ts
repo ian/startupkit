@@ -104,7 +104,10 @@ export async function agents(options: AgentsOptions = {}): Promise<void> {
 
 	if (scope === "project") {
 		const gitignorePath = path.join(targetDir, ".gitignore")
-		if (fs.existsSync(gitignorePath)) {
+		if (!fs.existsSync(gitignorePath)) {
+			fs.writeFileSync(gitignorePath, ".worktrees/\n")
+			console.log(chalk.green("✓ added .worktrees/ to .gitignore"))
+		} else {
 			const gitignore = fs.readFileSync(gitignorePath, "utf8")
 			if (!ignoresWorktrees(gitignore)) {
 				const suffix = gitignore.endsWith("\n") ? "" : "\n"

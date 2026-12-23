@@ -63,6 +63,14 @@ describe("agents", () => {
 		expect(gitignore.match(/^\.worktrees\/$/gm)).toHaveLength(1)
 	})
 
+	it("creates a missing .gitignore with .worktrees/", async () => {
+		await agents({ dir, skills: false })
+
+		expect(fs.readFileSync(path.join(dir, ".gitignore"), "utf8")).toBe(
+			".worktrees/\n"
+		)
+	})
+
 	it("--out prints the guide to stdout and writes nothing", async () => {
 		const spy = vi.spyOn(process.stdout, "write").mockReturnValue(true)
 		let printed = ""
