@@ -1,6 +1,8 @@
 import { Disclaimer, EmailHeading, EmailLayout, EmailText, OtpCode } from "./components/layout";
 import { renderEmail } from "./components/render";
 
+export const SIGN_IN_OTP_EXPIRY_SECONDS = 600;
+
 export interface SignInOtpEmailProps {
   code: string;
 }
@@ -17,7 +19,9 @@ export async function renderSignInOtpEmail({ code }: SignInOtpEmailProps) {
       }
     >
       <EmailHeading>Sign in</EmailHeading>
-      <EmailText>Enter this code to sign in. It expires in 10 minutes.</EmailText>
+      <EmailText>
+        Enter this code to sign in. It expires in {SIGN_IN_OTP_EXPIRY_SECONDS / 60} minutes.
+      </EmailText>
       <OtpCode code={code} />
     </EmailLayout>,
   );

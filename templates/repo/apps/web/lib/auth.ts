@@ -4,7 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { sendEmail } from "./email";
 import { BETTER_AUTH_URL } from "./urls";
-import { renderSignInOtpEmail } from "@/emails/sign-in-otp-email";
+import { renderSignInOtpEmail, SIGN_IN_OTP_EXPIRY_SECONDS } from "@/emails/sign-in-otp-email";
 
 export function isGoogleConfigured(): boolean {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
@@ -48,6 +48,7 @@ export async function getAuth() {
       : {},
     plugins: [
       emailOTP({
+        expiresIn: SIGN_IN_OTP_EXPIRY_SECONDS,
         sendVerificationOTP: async ({ email, otp, type }) => {
           const { html, text } = await renderSignInOtpEmail({ code: otp });
           await sendEmail(
