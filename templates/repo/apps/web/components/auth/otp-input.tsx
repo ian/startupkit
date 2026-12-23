@@ -30,7 +30,7 @@ export function OtpInput({
       className={`otp-cells${hasError ? " otp-cells-error" : ""}`}
       onClick={focusInput}
       onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
+        if (event.key === " ") {
           event.preventDefault();
           focusInput();
         }
